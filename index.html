@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vot meniu – Petrecerea de Crăciun OfSystems</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="snow"></div>
+  <div class="nav"><a href="raport.html">📊 Raport vot</a></div>
+  <h1>🎄 Petrecerea de Crăciun</h1>
+  <p>Votează ce mâncăm și ce bem la petrecerea OfSystems</p>
+  <p id="deadline" style="margin-top:8px;font-size:14px;opacity:.8"></p>
+</header>
+
+<main class="wrap">
+  <div class="panel">
+    <div class="steps">
+      <div class="s" data-step="1"><b>1</b> Adresa de email</div>
+      <div class="s" data-step="2"><b>2</b> Mâncare sau băutură</div>
+      <div class="s" data-step="3"><b>3</b> Bifează opțiunile</div>
+    </div>
+
+    <div id="demoNote" class="demo hide">Mod demo: nu este configurat backend-ul (API_URL în <code>assets/config.js</code>). Voturile se salvează doar în acest browser și nu se trimite email.</div>
+
+    <!-- PAS 1 -->
+    <section id="step1">
+      <h2>Cine votează?</h2>
+      <p class="sub">Introdu adresa de email de serviciu. Fiecare coleg poate vota o singură dată.</p>
+      <form id="emailForm" novalidate>
+        <label class="lbl" for="email">Adresa de email</label>
+        <input id="email" type="email" autocomplete="email" placeholder="nume.prenume@ofsystems.ro" required>
+        <div class="hint">Format acceptat: <b>nume.prenume@<span class="dom"></span></b></div>
+        <div class="err" id="emailErr"></div>
+        <div class="row end"><button class="btn" id="emailBtn" type="submit">Continuă →</button></div>
+      </form>
+    </section>
+
+    <!-- PAS 2 -->
+    <section id="step2" class="hide">
+      <div class="who">👤 <span class="whoEmail"></span> · <a href="#" class="changeEmail">schimbă</a></div>
+      <h2>Ce alegi acum?</h2>
+      <p class="sub">Alege secțiunea, bifează ce îți place, apoi revino aici. Poți completa ambele secțiuni înainte să trimiți votul.</p>
+      <div class="cats">
+        <button class="cat" data-cat="food" type="button">
+          <div class="pics" data-pics="food"></div>
+          <div class="body"><h3>🍽️ Mâncare</h3><span class="badge" data-count="food">nimic bifat</span></div>
+        </button>
+        <button class="cat" data-cat="drinks" type="button">
+          <div class="pics" data-pics="drinks"></div>
+          <div class="body"><h3>🍷 Băuturi alcoolice</h3><span class="badge" data-count="drinks">nimic bifat</span></div>
+        </button>
+      </div>
+      <div class="sum" id="summary"></div>
+      <div class="err" id="submitErr"></div>
+      <div class="row end"><button class="btn red" id="submitBtn" type="button" disabled>Trimite votul 🎁</button></div>
+    </section>
+
+    <!-- PAS 3 -->
+    <section id="step3" class="hide">
+      <div class="who">👤 <span class="whoEmail"></span></div>
+      <h2 id="catTitle"></h2>
+      <p class="sub">Bifează una sau mai multe opțiuni.</p>
+      <div class="grid" id="optGrid"></div>
+      <div class="row">
+        <button class="btn ghost" id="backBtn" type="button">← Înapoi la secțiuni</button>
+        <span class="grow"></span>
+        <button class="btn" id="otherBtn" type="button"></button>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="stepDone" class="hide done">
+      <div class="ico">🎉</div>
+      <h2>Mulțumim, votul a fost înregistrat!</h2>
+      <p class="sub" id="doneMail"></p>
+      <div id="doneSummary"></div>
+    </section>
+
+    <!-- DEJA VOTAT -->
+    <section id="stepAlready" class="hide done">
+      <div class="ico">✋</div>
+      <h2>Ai votat deja</h2>
+      <p class="sub">Adresa <b class="whoEmail"></b> a votat deja. Fiecare coleg poate vota o singură dată.</p>
+      <div class="row" style="justify-content:center"><button class="btn ghost changeEmail" type="button">Altă adresă</button></div>
+    </section>
+  </div>
+</main>
+<footer>OfSystems · Petrecerea de Crăciun</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

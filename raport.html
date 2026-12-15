@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raport vot – Petrecerea de Crăciun OfSystems</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="snow"></div>
+  <div class="nav"><a href="index.html">🗳️ Pagina de vot</a></div>
+  <h1>📊 Raport vot</h1>
+  <p>Rezultatele votului pentru meniul petrecerii de Crăciun</p>
+</header>
+
+<main class="wrap">
+  <div class="panel">
+    <section id="login">
+      <h2>Acces raport</h2>
+      <p class="sub">Introdu cheia de administrator pentru a vedea rezultatele.</p>
+      <form id="keyForm">
+        <label class="lbl" for="key">Cheie administrator</label>
+        <input id="key" type="password" autocomplete="current-password" placeholder="••••••••">
+        <div class="err" id="keyErr"></div>
+        <div class="row end"><button class="btn" id="keyBtn" type="submit">Afișează raportul</button></div>
+      </form>
+    </section>
+
+    <section id="report" class="hide">
+      <div class="row noprint" style="margin-top:0;margin-bottom:18px">
+        <span class="sub" style="margin:0" id="updated"></span>
+        <span class="grow"></span>
+        <button class="btn ghost" id="refreshBtn" type="button">↻ Reîmprospătează</button>
+        <button class="btn ghost" id="csvBtn" type="button">⬇ Export CSV</button>
+        <button class="btn ghost" type="button" onclick="window.print()">🖨 Printează</button>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="v" id="kVoters">0</div><div class="l">Colegi care au votat</div></div>
+        <div class="kpi"><div class="v" id="kFood">–</div><div class="l">Mâncarea preferată</div></div>
+        <div class="kpi"><div class="v" id="kDrink">–</div><div class="l">Băutura preferată</div></div>
+        <div class="kpi"><div class="v" id="kLast">–</div><div class="l">Ultimul vot</div></div>
+      </div>
+      <div class="cols">
+        <div class="bars" id="barsFood"></div>
+        <div class="bars drinks" id="barsDrinks"></div>
+      </div>
+      <div class="tablewrap">
+        <h3>Detaliu voturi</h3>
+        <table><thead><tr><th>#</th><th>Data</th><th>Email</th><th>Mâncare</th><th>Băuturi</th></tr></thead><tbody id="tbody"></tbody></table>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>OfSystems · Petrecerea de Crăciun</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/report.js"></script>
+</body>
+</html>
