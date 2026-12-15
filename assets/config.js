@@ -5,7 +5,7 @@ window.VOTE_CONFIG = {
   // URL-ul aplicației web Google Apps Script (vezi README.md, pasul 2).
   // Cât timp e gol, site-ul rulează în MOD DEMO (voturile se salvează doar
   // în browserul curent, fără email).
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbyZMTxMnDMB1SBM2ZIkta60A-MCIMASaX3IIhiN_jjvrIhRKgF7aUdfdUh1RKry1JnV/exec",
 
   // Domeniul de email acceptat
   EMAIL_DOMAIN: "ofsystems.ro",
